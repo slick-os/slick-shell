@@ -1,0 +1,20 @@
+[package]
+name = "slick-shell"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "slick-shell"
+path = "src/main.rs"
+
+[[bin]]
+name = "slick-lock"
+path = "src/lock.rs"
+
+[dependencies]
+gtk4 = { version = "0.9", features = ["v4_14"] }
+gtk4-layer-shell = "0.4"
+chrono = "0.4"
+resvg = "0.44"
+wayland-client = "0.31"
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }
