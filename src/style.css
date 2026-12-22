@@ -6,14 +6,14 @@ window.slick-launcher {
 }
 
 .bar-container {
-    background-color: rgba(15, 20, 30, 0.74);
-    border: 1px solid rgba(255, 255, 255, 0.20);
+    background-color: @slick_glass;
+    border: 1px solid @slick_surface_hover;
     border-radius: 16px;
     padding: 4px 10px;
-    color: #f8fafc;
+    color: @slick_fg;
     font-family: "DejaVu Sans", sans-serif;
     font-size: 13px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 8px 24px rgba(0, 0, 0, 0.28);
+    box-shadow: inset 0 1px 0 @slick_surface_hover, 0 8px 24px rgba(0, 0, 0, 0.28);
 }
 
 .icon-btn {
@@ -27,11 +27,11 @@ window.slick-launcher {
 }
 
 .icon-btn:hover {
-    background-color: rgba(255, 255, 255, 0.12);
+    background-color: @slick_surface;
 }
 
 .bar-separator {
-    background-color: rgba(255, 255, 255, 0.22);
+    background-color: @slick_border;
     min-width: 1px;
     margin: 7px 4px;
 }
@@ -49,12 +49,12 @@ window.slick-launcher {
 
 .dock-dot.running.active {
     min-width: 14px;
-    background-color: #38bdf8;
+    background-color: @slick_accent;
 }
 
 .dock-win-list {
-    background-color: rgba(18, 23, 34, 0.94);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    background-color: @slick_glass;
+    border: 1px solid @slick_surface_hover;
     border-radius: 14px;
     padding: 6px;
     min-width: 190px;
@@ -67,45 +67,45 @@ window.slick-launcher {
     border: 1px solid transparent;
     border-radius: 9px;
     padding: 6px 10px;
-    color: #e2e8f0;
+    color: @slick_fg;
     font-size: 12px;
     font-weight: 500;
 }
 
 .dock-win-item:hover {
-    background-color: rgba(255, 255, 255, 0.10);
+    background-color: @slick_surface;
 }
 
 .dock-win-item.active {
-    background-color: rgba(56, 189, 248, 0.16);
-    border-color: rgba(56, 189, 248, 0.35);
-    color: #ffffff;
+    background-color: @slick_accent_bg;
+    border-color: @slick_accent_bg;
+    color: @slick_fg;
 }
 
 .tray-pill-btn {
-    background-color: rgba(255, 255, 255, 0.10);
+    background-color: @slick_surface;
     background-image: none;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: inset 0 1px 0 @slick_surface_hover;
+    border: 1px solid @slick_surface_hover;
     border-radius: 20px;
     padding: 5px 14px;
     transition: background-color 140ms ease;
 }
 
 .tray-pill-btn:hover {
-    background-color: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.18);
+    background-color: @slick_surface;
+    border-color: @slick_border;
 }
 
 .tray-clock {
-    color: #f8fafc;
+    color: @slick_fg;
     font-size: 12px;
     font-weight: 500;
     margin-left: 8px;
 }
 
 .tray-pct {
-    color: #e5e7eb;
+    color: @slick_fg;
     font-size: 12px;
     font-weight: 500;
 }
@@ -116,54 +116,54 @@ window.slick-launcher {
 }
 
 .tray-info-lbl {
-    color: #cbd5e1;
+    color: @slick_muted;
     font-size: 12px;
     padding: 2px 6px;
 }
 
 .tray-action-btn {
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: @slick_surface;
     background-image: none;
     box-shadow: none;
-    border: 1px solid rgba(255, 255, 255, 0.10);
+    border: 1px solid @slick_surface;
     border-radius: 8px;
     padding: 6px 10px;
 }
 
 .tray-action-btn label {
-    color: #f8fafc;
+    color: @slick_fg;
     font-size: 12px;
 }
 
 .tray-action-btn:hover {
-    background-color: rgba(59, 130, 246, 0.35);
-    border-color: #3b82f6;
+    background-color: @slick_accent_bg;
+    border-color: @slick_accent;
 }
 
 .launcher-card {
-    background-color: rgba(18, 23, 34, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    background-color: @slick_glass;
+    border: 1px solid @slick_surface_hover;
     border-radius: 20px;
     padding: 16px 18px 14px 18px;
     margin: 16px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 18px rgba(0, 0, 0, 0.38);
+    box-shadow: inset 0 1px 0 @slick_surface_hover, 0 8px 18px rgba(0, 0, 0, 0.38);
 }
 
 .launcher-search-box {
-    background-color: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.10);
+    background-color: @slick_surface;
+    border: 1px solid @slick_surface;
     border-radius: 11px;
     padding: 4px 11px;
     min-height: 0;
 }
 
 .launcher-search-box:focus-within {
-    border-color: rgba(56, 189, 248, 0.55);
-    background-color: rgba(255, 255, 255, 0.10);
+    border-color: @slick_accent_border;
+    background-color: @slick_surface;
 }
 
 .launcher-search-icon {
-    color: #9ca3af;
+    color: @slick_muted;
     font-size: 13px;
 }
 
@@ -174,7 +174,7 @@ entry.launcher-entry {
     box-shadow: none;
     min-height: 24px;
     padding: 0;
-    color: #f8fafc;
+    color: @slick_fg;
     font-size: 13px;
 }
 
@@ -196,24 +196,24 @@ entry.launcher-entry:focus {
     border-radius: 10px;
     min-height: 32px;
     padding: 4px 12px;
-    color: #94a3b8;
+    color: @slick_muted;
     font-size: 12.5px;
     font-weight: 600;
 }
 
 .launcher-cat-btn:hover {
-    background-color: rgba(255, 255, 255, 0.08);
-    color: #f1f5f9;
+    background-color: @slick_surface;
+    color: @slick_fg;
 }
 
 .launcher-cat-btn.active {
-    background-color: rgba(56, 189, 248, 0.18);
-    border-color: rgba(56, 189, 248, 0.42);
-    color: #ffffff;
+    background-color: @slick_accent_bg;
+    border-color: @slick_accent_border;
+    color: @slick_fg;
 }
 
 .launcher-vsep {
-    background-color: rgba(255, 255, 255, 0.10);
+    background-color: @slick_surface;
     min-width: 1px;
 }
 
@@ -231,13 +231,13 @@ entry.launcher-entry:focus {
 .tray-pill-btn:focus-visible,
 .cat-pill:focus-visible,
 .launcher-grid-btn:focus-visible {
-    outline: 2px solid #38bdf8;
+    outline: 2px solid @slick_accent;
     outline-offset: 2px;
 }
 
 .launcher-grid-btn:hover {
-    background-color: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.10);
+    background-color: @slick_surface;
+    border-color: @slick_surface;
 }
 
 .launcher-icon-wrap {
@@ -247,22 +247,22 @@ entry.launcher-entry:focus {
 }
 
 .launcher-letter-badge {
-    background-color: rgba(56, 189, 248, 0.22);
-    border: 1px solid rgba(56, 189, 248, 0.45);
+    background-color: @slick_accent_bg;
+    border: 1px solid @slick_accent_border;
     border-radius: 14px;
-    color: #e0f2fe;
+    color: @slick_fg;
     font-size: 22px;
     font-weight: 700;
 }
 
 .launcher-grid-label {
-    color: #e5e7eb;
+    color: @slick_fg;
     font-size: 12px;
     font-weight: 500;
 }
 
 .launcher-sep {
-    background-color: rgba(255, 255, 255, 0.10);
+    background-color: @slick_surface;
     min-height: 1px;
     margin-top: 2px;
 }
@@ -272,7 +272,7 @@ entry.launcher-entry:focus {
 }
 
 .launcher-avatar {
-    background-color: #e5e7eb;
+    background-color: @slick_fg;
     color: #111827;
     font-size: 11px;
     font-weight: 700;
@@ -282,32 +282,32 @@ entry.launcher-entry:focus {
 }
 
 .launcher-username {
-    color: #f3f4f6;
+    color: @slick_fg;
     font-size: 12px;
     font-weight: 500;
 }
 
 .launcher-foot-btn {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: @slick_surface;
     background-image: none;
     box-shadow: none;
-    border: 1px solid rgba(255, 255, 255, 0.10);
+    border: 1px solid @slick_surface;
     border-radius: 999px;
     min-width: 30px;
     min-height: 30px;
     padding: 6px;
-    color: #d1d5db;
+    color: @slick_muted;
     font-size: 13px;
 }
 
 .launcher-foot-btn:hover {
-    background-color: rgba(255, 255, 255, 0.14);
-    border-color: rgba(255, 255, 255, 0.20);
-    color: #ffffff;
+    background-color: @slick_surface;
+    border-color: @slick_surface_hover;
+    color: @slick_fg;
 }
 
 .launcher-foot-btn:focus-visible {
-    outline: 2px solid #38bdf8;
+    outline: 2px solid @slick_accent;
     outline-offset: 2px;
 }
 
@@ -323,13 +323,13 @@ entry.launcher-entry:focus {
 }
 
 .desktop-tile:hover {
-    background-color: rgba(255, 255, 255, 0.14);
+    background-color: @slick_surface;
 }
 
 flowboxchild:selected .desktop-tile,
 .desktop-tile.selected {
-    background-color: rgba(56, 189, 248, 0.30);
-    border: 1px solid rgba(56, 189, 248, 0.70);
+    background-color: @slick_accent_bg;
+    border: 1px solid @slick_accent_border;
 }
 
 .desktop-tile.drop-target {
@@ -338,18 +338,18 @@ flowboxchild:selected .desktop-tile,
 }
 
 .desktop-label {
-    color: #ffffff;
+    color: @slick_fg;
     font-size: 12px;
     font-weight: 500;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.90), 0 0 6px rgba(0, 0, 0, 0.70);
 }
 
 popover.desktop-popover > contents {
-    background-color: rgba(18, 24, 36, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    background-color: @slick_glass;
+    border: 1px solid @slick_border;
     border-radius: 14px;
     padding: 0;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 14px 34px rgba(0, 0, 0, 0.45);
+    box-shadow: inset 0 1px 0 @slick_border, 0 14px 34px rgba(0, 0, 0, 0.45);
 }
 
 .desktop-menu {
@@ -363,32 +363,32 @@ popover.desktop-popover > contents {
     border: none;
     border-radius: 8px;
     padding: 7px 12px;
-    color: #f1f5f9;
+    color: @slick_fg;
     font-size: 12.5px;
     font-weight: 500;
 }
 
 .desktop-menu-item:hover {
-    background-color: rgba(255, 255, 255, 0.12);
-    color: #ffffff;
+    background-color: @slick_surface;
+    color: @slick_fg;
 }
 
 .desktop-menu-item:focus-visible {
-    outline: 2px solid #38bdf8;
+    outline: 2px solid @slick_accent;
     outline-offset: -2px;
 }
 
 .desktop-menu-sep {
-    background-color: rgba(255, 255, 255, 0.10);
+    background-color: @slick_surface;
     min-height: 1px;
 }
 
 popover.cc-popover > contents {
-    background-color: rgba(15, 23, 42, 0.76);
-    border: 1px solid rgba(255, 255, 255, 0.26);
+    background-color: @slick_glass;
+    border: 1px solid @slick_border;
     border-radius: 22px;
     padding: 16px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 20px 48px rgba(0, 0, 0, 0.50);
+    box-shadow: inset 0 1px 0 @slick_border, 0 20px 48px rgba(0, 0, 0, 0.50);
 }
 
 .cc-root {
@@ -396,22 +396,22 @@ popover.cc-popover > contents {
 }
 
 .cc-title {
-    color: #ffffff;
+    color: @slick_fg;
     font-size: 14px;
     font-weight: 700;
 }
 
 .cc-subtitle {
-    color: rgba(255, 255, 255, 0.78);
+    color: @slick_muted;
     font-size: 12px;
     font-weight: 500;
 }
 
 .cc-icon-btn {
-    background-color: rgba(255, 255, 255, 0.14);
+    background-color: @slick_surface;
     background-image: none;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
-    border: 1px solid rgba(255, 255, 255, 0.30);
+    box-shadow: inset 0 1px 0 @slick_border;
+    border: 1px solid @slick_border_strong;
     border-radius: 999px;
     min-width: 34px;
     min-height: 34px;
@@ -419,90 +419,90 @@ popover.cc-popover > contents {
 }
 
 .cc-icon-btn:hover {
-    background-color: rgba(255, 255, 255, 0.24);
-    border-color: rgba(255, 255, 255, 0.50);
+    background-color: @slick_surface_hover;
+    border-color: @slick_border_strong;
 }
 
 .cc-mini-btn {
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: @slick_surface;
     background-image: none;
     box-shadow: none;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid @slick_surface;
     border-radius: 999px;
     min-height: 28px;
     padding: 0 12px;
-    color: #f1f5f9;
+    color: @slick_fg;
     font-size: 11.5px;
     font-weight: 600;
 }
 
 .cc-mini-btn:hover {
-    background-color: rgba(255, 255, 255, 0.16);
+    background-color: @slick_surface_hover;
 }
 
 .cc-danger-btn {
-    background-color: rgba(239, 68, 68, 0.16);
+    background-color: @slick_danger_bg;
     background-image: none;
     box-shadow: none;
-    border: 1px solid rgba(239, 68, 68, 0.30);
+    border: 1px solid @slick_danger_border;
     border-radius: 10px;
     min-height: 30px;
-    color: #fca5a5;
+    color: @slick_danger;
     font-size: 12px;
     font-weight: 600;
 }
 
 .cc-danger-btn:hover {
-    background-color: rgba(239, 68, 68, 0.28);
+    background-color: @slick_danger_bg;
 }
 
 .cc-tile {
-    background-color: rgba(255, 255, 255, 0.12);
+    background-color: @slick_surface;
     background-image: none;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 @slick_border;
+    border: 1px solid @slick_border;
     border-radius: 16px;
     padding: 13px 14px;
 }
 
 .cc-tile:hover {
-    background-color: rgba(255, 255, 255, 0.20);
-    border-color: rgba(255, 255, 255, 0.36);
+    background-color: @slick_surface_hover;
+    border-color: @slick_border_strong;
 }
 
 .cc-tile.active {
-    background-color: rgba(56, 189, 248, 0.24);
-    border-color: rgba(125, 211, 252, 0.65);
+    background-color: @slick_accent_bg;
+    border-color: @slick_accent_border;
 }
 
 .cc-tile-title {
-    color: #ffffff;
+    color: @slick_fg;
     font-size: 13px;
     font-weight: 600;
 }
 
 .cc-tile-sub {
-    color: rgba(255, 255, 255, 0.78);
+    color: @slick_muted;
     font-size: 11.5px;
 }
 
 .cc-drawer {
-    background-color: rgba(255, 255, 255, 0.10);
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    background-color: @slick_surface;
+    border: 1px solid @slick_border;
     border-radius: 16px;
     padding: 10px 12px;
 }
 
 .cc-slider-pill {
-    background-color: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    background-color: @slick_surface;
+    border: 1px solid @slick_border;
     border-radius: 16px;
     padding: 10px 14px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 @slick_border;
 }
 
 .cc-row-label {
-    color: #e2e8f0;
+    color: @slick_fg;
     font-size: 12px;
     font-weight: 600;
 }
@@ -521,14 +521,14 @@ popover.cc-popover > contents {
     border-radius: 7px;
     min-height: 24px;
     padding: 2px 8px;
-    color: #94a3b8;
+    color: @slick_muted;
     font-size: 11.5px;
     font-weight: 600;
 }
 
 .cc-seg-btn.active {
-    background-color: rgba(255, 255, 255, 0.16);
-    color: #ffffff;
+    background-color: @slick_surface_hover;
+    color: @slick_fg;
 }
 
 .cc-slider-icon-btn {
@@ -543,11 +543,11 @@ popover.cc-popover > contents {
 }
 
 .cc-slider-icon-btn:hover {
-    background-color: rgba(255, 255, 255, 0.10);
+    background-color: @slick_surface;
 }
 
 .cc-scale trough {
-    background-color: rgba(255, 255, 255, 0.20);
+    background-color: @slick_surface_hover;
     border: none;
     outline: none;
     border-radius: 999px;
@@ -555,13 +555,13 @@ popover.cc-popover > contents {
 }
 
 .cc-scale highlight {
-    background-color: #ffffff;
+    background-color: @slick_fg;
     border-radius: 999px;
     min-height: 6px;
 }
 
 .cc-scale slider {
-    background-color: #ffffff;
+    background-color: @slick_fg;
     background-image: none;
     border: none;
     border-radius: 999px;
@@ -571,7 +571,7 @@ popover.cc-popover > contents {
 }
 
 .cc-net-row {
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: @slick_surface;
     background-image: none;
     box-shadow: none;
     border: 1px solid transparent;
@@ -580,14 +580,14 @@ popover.cc-popover > contents {
 }
 
 .cc-sheet {
-    background-color: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    background-color: @slick_surface;
+    border: 1px solid @slick_surface_hover;
     border-radius: 16px;
     padding: 12px;
 }
 
 .cc-close-x {
-    background-color: rgba(255, 255, 255, 0.10);
+    background-color: @slick_surface;
     background-image: none;
     box-shadow: none;
     border: none;
@@ -595,62 +595,62 @@ popover.cc-popover > contents {
     min-width: 24px;
     min-height: 24px;
     padding: 0;
-    color: rgba(255, 255, 255, 0.80);
+    color: @slick_muted;
     font-size: 15px;
     font-weight: 600;
 }
 
 .cc-close-x:hover {
-    background-color: rgba(255, 255, 255, 0.20);
-    color: #ffffff;
+    background-color: @slick_surface_hover;
+    color: @slick_fg;
 }
 
 .cc-sheet-primary {
-    background-color: rgba(10, 132, 255, 0.88);
+    background-color: @slick_accent;
     background-image: none;
     box-shadow: none;
     border: none;
     border-radius: 11px;
     min-height: 36px;
-    color: #ffffff;
+    color: @slick_fg;
     font-size: 13px;
     font-weight: 600;
 }
 
 .cc-sheet-primary:hover {
-    background-color: #0a84ff;
+    background-color: @slick_accent;
 }
 
 .cc-sheet-forget {
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: @slick_surface;
     background-image: none;
     box-shadow: none;
     border: none;
     border-radius: 11px;
     min-height: 34px;
-    color: #ff6961;
+    color: @slick_danger;
     font-size: 12.5px;
     font-weight: 600;
 }
 
 .cc-sheet-forget:hover {
-    background-color: rgba(255, 69, 58, 0.20);
+    background-color: @slick_danger_bg;
 }
 
 .cc-net-row:hover {
-    background-color: rgba(255, 255, 255, 0.14);
+    background-color: @slick_surface;
 }
 
 .cc-net-row.active {
-    background-color: rgba(56, 189, 248, 0.20);
-    border-color: rgba(125, 211, 252, 0.55);
+    background-color: @slick_accent_bg;
+    border-color: @slick_accent_border;
 }
 
 .cc-forget-btn {
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: @slick_surface;
     background-image: none;
     box-shadow: none;
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid @slick_surface;
     border-radius: 9px;
     padding: 0 9px;
     color: rgba(255, 255, 255, 0.85);
@@ -659,29 +659,29 @@ popover.cc-popover > contents {
 }
 
 .cc-forget-btn:hover {
-    background-color: rgba(239, 68, 68, 0.25);
-    border-color: rgba(248, 113, 113, 0.50);
-    color: #fecaca;
+    background-color: @slick_danger_bg;
+    border-color: @slick_danger_border;
+    color: @slick_danger;
 }
 
 .cc-net-name {
-    color: #f8fafc;
+    color: @slick_fg;
     font-size: 12px;
     font-weight: 500;
 }
 
 entry.cc-entry {
     background-color: rgba(0, 0, 0, 0.25);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid @slick_surface_hover;
     border-radius: 8px;
     min-height: 28px;
     padding: 0 8px;
-    color: #f8fafc;
+    color: @slick_fg;
     font-size: 12px;
 }
 
 .cc-hairline {
-    background-color: rgba(255, 255, 255, 0.12);
+    background-color: @slick_surface;
     min-height: 1px;
 }
 
@@ -702,11 +702,11 @@ entry.cc-entry {
 }
 
 .cc-mac-row:hover {
-    background-color: rgba(255, 255, 255, 0.10);
+    background-color: @slick_surface;
 }
 
 .cc-mac-badge-on {
-    background-color: #0a84ff;
+    background-color: @slick_accent;
     border-radius: 999px;
     min-width: 28px;
     min-height: 28px;
@@ -714,7 +714,7 @@ entry.cc-entry {
 }
 
 .cc-mac-badge-off {
-    background-color: rgba(255, 255, 255, 0.14);
+    background-color: @slick_surface;
     border-radius: 999px;
     min-width: 28px;
     min-height: 28px;
@@ -722,7 +722,7 @@ entry.cc-entry {
 }
 
 switch.cc-switch {
-    background-color: rgba(255, 255, 255, 0.18);
+    background-color: @slick_border;
     background-image: none;
     border: none;
     border-radius: 999px;
@@ -731,11 +731,11 @@ switch.cc-switch {
 }
 
 switch.cc-switch:checked {
-    background-color: #0a84ff;
+    background-color: @slick_accent;
 }
 
 switch.cc-switch slider {
-    background-color: #ffffff;
+    background-color: @slick_fg;
     background-image: none;
     border: none;
     border-radius: 999px;
@@ -759,8 +759,8 @@ switch.cc-switch slider {
 }
 
 .cc-mac-more:hover {
-    background-color: rgba(255, 255, 255, 0.12);
-    color: #ffffff;
+    background-color: @slick_surface;
+    color: @slick_fg;
 }
 
 .cc-menu-link {
@@ -770,18 +770,18 @@ switch.cc-switch slider {
     border: none;
     border-radius: 8px;
     padding: 6px 8px;
-    color: #f1f5f9;
+    color: @slick_fg;
     font-size: 12.5px;
     font-weight: 500;
 }
 
 .cc-menu-link:hover {
-    background-color: rgba(255, 255, 255, 0.10);
+    background-color: @slick_surface;
 }
 
 calendar.cc-calendar {
     background-color: transparent;
     border: none;
-    color: #e2e8f0;
+    color: @slick_fg;
     font-size: 11.5px;
 }
