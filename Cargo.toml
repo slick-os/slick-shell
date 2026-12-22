@@ -14,6 +14,7 @@ path = "src/lock.rs"
 [dependencies]
 gtk4 = { version = "0.9", features = ["v4_14"] }
 gtk4-layer-shell = "0.4"
+slick-theme = { path = "../slick-theme" }
 chrono = "0.4"
 resvg = "0.44"
 wayland-client = "0.31"

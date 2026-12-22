@@ -167,44 +167,6 @@ fn read_network_status() -> String {
     "Offline".to_string()
 }
 
-fn read_theme() -> String {
-    let base = std::env::var("XDG_CONFIG_HOME")
-        .map(PathBuf::from)
-        .unwrap_or_else(|_| {
-            PathBuf::from(std::env::var("HOME").unwrap_or_else(|_| "/home/slick".into()))
-                .join(".config")
-        });
-    match fs::read_to_string(base.join("slickos/theme")).unwrap_or_default().trim() {
-        "light" => "light".into(),
-        _ => "dark".into(),
-    }
-}
-
-fn apply_shell_theme(provider: &CssProvider, theme: &str) {
-    if let Some(settings) = gtk4::Settings::default() {
-        settings.set_gtk_application_prefer_dark_theme(theme == "dark");
-    }
-    provider.load_from_string(if theme == "dark" {
-        include_str!("style.css")
-    } else {
-        include_str!("style_light.css")
-    });
-}
-
-fn load_css() -> (CssProvider, String) {
-    let provider = CssProvider::new();
-    let theme = read_theme();
-    apply_shell_theme(&provider, &theme);
-    if let Some(display) = gtk4::gdk::Display::default() {
-        gtk4::style_context_add_provider_for_display(
-            &display,
-            &provider,
-            gtk4::STYLE_PROVIDER_PRIORITY_APPLICATION,
-        );
-    }
-    (provider, theme)
-}
-
 fn set_img_png(img: &Image, bytes: &'static [u8]) {
     if let Ok(tex) = Texture::from_bytes(&glib::Bytes::from_static(bytes)) {
         img.set_paintable(Some(&tex));
@@ -1078,7 +1040,7 @@ fn build_bottom_bar(
     let tray_net_clone = tray_net.clone();
     glib::timeout_add_seconds_local(2, move || {
         clock_clone.set_text(&Local::now().format("%a %d %H:%M").to_string());
-        let is_light = read_theme() == "light";
+        let is_light = slick_theme::is_light(&slick_theme::read_theme_name());
         let on = control_center::is_network_online();
         let bytes = match (on, is_light) {
             (true, true) => ICON_TRAY_NET_DARK,
@@ -1102,9 +1064,16 @@ fn main() {
         .flags(ApplicationFlags::NON_UNIQUE)
         .build();
     app.connect_activate(|app| {
-        let (provider, initial_theme) = load_css();
-        let current_theme = Rc::new(RefCell::new(initial_theme.clone()));
         let theme_icons: Rc<RefCell<Vec<ThemeIconEntry>>> = Rc::new(RefCell::new(Vec::new()));
+        let icons_for_theme = Rc::clone(&theme_icons);
+        let current_theme = slick_theme::install_and_watch_with(
+            include_str!("style.css"),
+            include_str!("style_light.css"),
+            move |next| {
+                apply_icon_theme(&icons_for_theme.borrow(), next);
+            },
+        );
+        let initial_theme = current_theme.borrow().clone();
         let launcher = Rc::new(RefCell::new(build_launcher(app, &theme_icons)));
         desktop::build_desktop(app);
         build_bottom_bar(app, Rc::clone(&launcher), &theme_icons);
@@ -1125,17 +1094,6 @@ fn main() {
             } else if toggle_path.exists() {
                 let _ = fs::remove_file(&toggle_path);
                 toggle_launcher(&launcher_for_toggle.borrow());
-            }
-            glib::ControlFlow::Continue
-        });
-
-        let icons_for_theme = Rc::clone(&theme_icons);
-        glib::timeout_add_local(Duration::from_millis(500), move || {
-            let next = read_theme();
-            if *current_theme.borrow() != next {
-                apply_shell_theme(&provider, &next);
-                apply_icon_theme(&icons_for_theme.borrow(), &next);
-                *current_theme.borrow_mut() = next;
             }
             glib::ControlFlow::Continue
         });
