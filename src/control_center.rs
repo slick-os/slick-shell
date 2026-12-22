@@ -158,6 +158,9 @@ fn scan_wifi_networks(iface: &str) -> Vec<WifiNet> {
     else {
         return Vec::new();
     };
+    if !out.status.success() {
+        return Vec::new();
+    }
     let known = read_known_ssids();
     let raw = String::from_utf8_lossy(&out.stdout);
     let mut nets = Vec::new();
@@ -168,6 +171,10 @@ fn scan_wifi_networks(iface: &str) -> Vec<WifiNet> {
             || t.starts_with("Available")
             || t.starts_with("---")
             || t.starts_with("Network name")
+            || t.starts_with("Failed to")
+            || t.starts_with("The name is")
+            || t.starts_with("No networks")
+            || t.starts_with("Not configured")
         {
             continue;
         }
