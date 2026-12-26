@@ -7,13 +7,18 @@ window.slick-launcher {
 
 .bar-container {
     background-color: @slick_glass;
-    border: 1px solid @slick_surface_hover;
-    border-radius: 16px;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 60%, rgba(255, 255, 255, 0.07) 100%);
+    border: 1px solid @slick_border;
+    border-radius: 20px;
     padding: 4px 10px;
     color: @slick_fg;
     font-family: "DejaVu Sans", sans-serif;
     font-size: 13px;
-    box-shadow: inset 0 1px 0 @slick_surface_hover, 0 8px 24px rgba(0, 0, 0, 0.28);
+    box-shadow:
+        inset 0 1px 0 @slick_highlight,
+        inset 0 -1px 0 @slick_rim_bottom,
+        inset 1px 0 0 @slick_rim_side,
+        0 10px 28px rgba(0, 0, 0, 0.28);
 }
 
 .icon-btn {
@@ -142,11 +147,16 @@ window.slick-launcher {
 
 .launcher-card {
     background-color: @slick_glass;
-    border: 1px solid @slick_surface_hover;
-    border-radius: 20px;
+    background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(255, 255, 255, 0.06) 100%);
+    border: 1px solid @slick_border;
+    border-radius: 26px;
     padding: 16px 18px 14px 18px;
     margin: 16px;
-    box-shadow: inset 0 1px 0 @slick_surface_hover, 0 8px 18px rgba(0, 0, 0, 0.38);
+    box-shadow:
+        inset 0 1px 0 @slick_highlight,
+        inset 0 -1px 0 @slick_rim_bottom,
+        inset 1px 0 0 @slick_rim_side,
+        0 14px 36px rgba(0, 0, 0, 0.36);
 }
 
 .launcher-search-box {
@@ -385,10 +395,15 @@ popover.desktop-popover > contents {
 
 popover.cc-popover > contents {
     background-color: @slick_glass;
+    background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(255, 255, 255, 0.06) 100%);
     border: 1px solid @slick_border;
-    border-radius: 22px;
+    border-radius: 28px;
     padding: 16px;
-    box-shadow: inset 0 1px 0 @slick_border, 0 20px 48px rgba(0, 0, 0, 0.50);
+    box-shadow:
+        inset 0 1px 0 @slick_highlight,
+        inset 0 -1px 0 @slick_rim_bottom,
+        inset 1px 0 0 @slick_rim_side,
+        0 24px 56px rgba(0, 0, 0, 0.42);
 }
 
 .cc-root {
@@ -409,9 +424,11 @@ popover.cc-popover > contents {
 
 .cc-icon-btn {
     background-color: @slick_surface;
-    background-image: none;
-    box-shadow: inset 0 1px 0 @slick_border;
-    border: 1px solid @slick_border_strong;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 100%);
+    box-shadow:
+        inset 0 1px 0 @slick_highlight,
+        inset 0 -1px 0 @slick_rim_bottom;
+    border: 1px solid @slick_border;
     border-radius: 999px;
     min-width: 34px;
     min-height: 34px;
@@ -458,10 +475,13 @@ popover.cc-popover > contents {
 
 .cc-tile {
     background-color: @slick_surface;
-    background-image: none;
-    box-shadow: inset 0 1px 0 @slick_border;
+    background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 60%, rgba(255, 255, 255, 0.05) 100%);
+    box-shadow:
+        inset 0 1px 0 @slick_highlight,
+        inset 0 -1px 0 @slick_rim_bottom,
+        inset 1px 0 0 @slick_rim_side;
     border: 1px solid @slick_border;
-    border-radius: 16px;
+    border-radius: 22px;
     padding: 13px 14px;
 }
 
@@ -471,8 +491,13 @@ popover.cc-popover > contents {
 }
 
 .cc-tile.active {
-    background-color: @slick_accent_bg;
-    border-color: @slick_accent_border;
+    background-color: @slick_surface_active;
+    background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.08) 100%);
+    border-color: @slick_border_strong;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.72),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.24),
+        inset 1px 0 0 rgba(255, 255, 255, 0.36);
 }
 
 .cc-tile-title {
@@ -495,10 +520,13 @@ popover.cc-popover > contents {
 
 .cc-slider-pill {
     background-color: @slick_surface;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 100%);
     border: 1px solid @slick_border;
-    border-radius: 16px;
-    padding: 10px 14px;
-    box-shadow: inset 0 1px 0 @slick_border;
+    border-radius: 999px;
+    padding: 10px 16px;
+    box-shadow:
+        inset 0 1px 0 @slick_highlight,
+        inset 0 -1px 0 @slick_rim_bottom;
 }
 
 .cc-row-label {
