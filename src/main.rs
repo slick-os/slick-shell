@@ -52,7 +52,19 @@ struct DockApp {
     desc: &'static str,
     category: &'static str,
     cmd: &'static str,
+    icon_name: &'static str,
     icon: &'static [u8],
+}
+
+fn dock_icon(item: &DockApp, px: i32) -> gtk4::Image {
+    if let Some(display) = gtk4::gdk::Display::default() {
+        if gtk4::IconTheme::for_display(&display).has_icon(item.icon_name) {
+            let im = Image::from_icon_name(item.icon_name);
+            im.set_pixel_size(px);
+            return im;
+        }
+    }
+    image_from_png(item.icon, px)
 }
 
 const DOCK_APPS: &[DockApp] = &[
@@ -61,6 +73,7 @@ const DOCK_APPS: &[DockApp] = &[
         desc: "Browse files and folders",
         category: "Accessories",
         cmd: "slick-files",
+        icon_name: "system-file-manager",
         icon: ICON_FILES_APP,
     },
     DockApp {
@@ -68,6 +81,7 @@ const DOCK_APPS: &[DockApp] = &[
         desc: "Browse and install apps from Flathub",
         category: "System",
         cmd: "slick-store",
+        icon_name: "system-software-install",
         icon: ICON_STORE_APP,
     },
     DockApp {
@@ -75,6 +89,7 @@ const DOCK_APPS: &[DockApp] = &[
         desc: "Foot Wayland terminal (Super+Enter)",
         category: "Accessories",
         cmd: "foot",
+        icon_name: "utilities-terminal",
         icon: ICON_TERMINAL,
     },
     DockApp {
@@ -82,6 +97,7 @@ const DOCK_APPS: &[DockApp] = &[
         desc: "Nano text editor",
         category: "Accessories",
         cmd: "foot --app-id=slick-editor -e nano",
+        icon_name: "accessories-text-editor",
         icon: ICON_EDITOR,
     },
     DockApp {
@@ -89,6 +105,7 @@ const DOCK_APPS: &[DockApp] = &[
         desc: "htop process viewer",
         category: "System",
         cmd: "foot --app-id=slick-monitor -e htop",
+        icon_name: "utilities-system-monitor",
         icon: ICON_MONITOR,
     },
     DockApp {
@@ -96,6 +113,7 @@ const DOCK_APPS: &[DockApp] = &[
         desc: "SlickOS system info (fastfetch)",
         category: "System",
         cmd: "foot --app-id=slick-sysinfo -e sh -c 'fastfetch; exec sh'",
+        icon_name: "dialog-information",
         icon: ICON_SYSTEM,
     },
     DockApp {
@@ -103,6 +121,7 @@ const DOCK_APPS: &[DockApp] = &[
         desc: "Appearance, Sound & System settings",
         category: "System",
         cmd: "slick-settings",
+        icon_name: "preferences-system",
         icon: ICON_SETTINGS_APP,
     },
     DockApp {
@@ -110,6 +129,7 @@ const DOCK_APPS: &[DockApp] = &[
         desc: "Install SlickOS to a disk",
         category: "System",
         cmd: "slick-install-gui",
+        icon_name: "drive-harddisk",
         icon: ICON_INSTALL_APP,
     },
 ];
@@ -428,7 +448,7 @@ fn populate_launcher_grid(
         add_launcher_tile(
             grid,
             item.name,
-            image_from_png(item.icon, 52).upcast(),
+            dock_icon(item, 52).upcast(),
             item.cmd.to_string(),
             win,
         );
@@ -775,7 +795,7 @@ fn matches_dock_app(app_id: &str, _title: &str, item: &DockApp) -> bool {
 fn dock_app_icon_widget(app_id: &str, title: &str, px: i32) -> gtk4::Widget {
     for item in DOCK_APPS {
         if matches_dock_app(app_id, title, item) {
-            return image_from_png(item.icon, px).upcast();
+            return dock_icon(item, px).upcast();
         }
     }
     if let Some(p) = find_flatpak_icon(app_id) {
@@ -855,7 +875,7 @@ fn build_bottom_bar(
         slot.set_valign(Align::Center);
 
         let btn = Button::new();
-        btn.set_child(Some(&image_from_png(item.icon, 34)));
+        btn.set_child(Some(&dock_icon(item, 34)));
         btn.add_css_class("icon-btn");
         btn.set_tooltip_text(Some(item.name));
 
